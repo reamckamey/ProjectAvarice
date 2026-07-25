@@ -26,6 +26,7 @@ namespace ProjectAvarice
                 // =====================================================
 
                 writer.WriteLine("PROJECT Avarice");
+                writer.WriteLine("Version 0.1.0");
                 writer.WriteLine("============================================================");
                 writer.WriteLine();
 

@@ -6,6 +6,12 @@ namespace ProjectAvarice
     {
         public Room CurrentRoom { get; set; }
 
-        public List<Item> Inventory = new List<Item>();
+        public List<Item> Inventory { get; } = new List<Item>();
+
+        public Player(Room currentRoom, List<Item> inventory)
+        {
+            CurrentRoom = currentRoom;
+            Inventory = inventory;
+        }
     }
 }

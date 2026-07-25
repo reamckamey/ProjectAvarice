@@ -101,7 +101,6 @@ namespace ProjectAvarice
 
         private ParsedCommand BuildCommand(string[] words)
         {
-            ParsedCommand command = new ParsedCommand();
 
             //console.writeline("-----");
             //console.writeline(string.join(", ", words));
@@ -117,19 +116,17 @@ namespace ProjectAvarice
                     case "west":
                     case "up":
                     case "down":
-                        command.Verb = "go";
-                        command.DirectObject = words[0];
-                        return command;
+                        return new ParsedCommand("go", words[0]);
                 }
             }
 
             if (words.Length > 0)
-                command.Verb = words[0];
+                return new ParsedCommand(words[0], string.Join(" ", words.Skip(1)));
 
             if (words.Length > 1)
-                command.DirectObject = string.Join(" ", words.Skip(1));
+                return new ParsedCommand(words[0], string.Join(" ", words.Skip(1)));
 
-            return command; 
+            return new ParsedCommand(words[0], null);
         }
     }
 

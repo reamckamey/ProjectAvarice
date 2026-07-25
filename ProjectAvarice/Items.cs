@@ -2,10 +2,18 @@
 {
     internal class Item
     {
-        public string Name;
-        public string Description;
-        public bool Hidden;
-        public bool Takeable;
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public bool Hidden { get; set; }
+        public bool Takeable { get; set; }
+
+        public Item(string name , string description, bool hidden = false, bool takeable=true)
+        {
+            Name = name;
+            Description = description;
+            Hidden = hidden;
+            Takeable = takeable;
+        }
     }
 }
 
