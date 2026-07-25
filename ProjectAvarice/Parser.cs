@@ -15,13 +15,13 @@ namespace ProjectAvarice
         {
             input = NormalizeInput(input);
 
-            string[] words = Tokenize(input);
+            string[] tokens = Tokenize(input);
 
-            words = RemoveArticles(words);
+            tokens = RemoveArticles(tokens);
 
-            words = NormalizeWords(words);
+            tokens = NormalizeWords(tokens);
 
-            return BuildCommand(words);
+            return BuildCommand(tokens);
         }
 
         private string NormalizeInput(string input)
@@ -34,81 +34,31 @@ namespace ProjectAvarice
             return input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         }
 
-        private string[] RemoveArticles(string[] words)
+        private string[] RemoveArticles(string[] tokens)
         {
-            return words.Where(w => w != "the" && w != "a" && w != "an").ToArray();
+            return tokens.Where(w => w != "the" && w != "a" && w != "an").ToArray();
         }
 
-        private string[] NormalizeWords(string[] words)
+        private string[] NormalizeWords(string[] tokens)
         {
-            for (int i = 0; i < words.Length; i++)
+            for (int i = 0; i < tokens.Length; i++)
             {
-                words[i] = verbDictionary.Normalize(words[i]);
+                tokens[i] = verbDictionary.Normalize(tokens[i]);
 
-                words[i] = directionDict.Normalize(words[i]);
-
-                //switch (words[i])
-                //{
-                //    case "n":
-                //        words[i] = "north";
-                //        break;
-
-                //    case "s":
-                //        words[i] = "south";
-                //        break;
-
-                //    case "e":
-                //        words[i] = "east";
-                //        break;
-
-                //    case "w":
-                //        words[i] = "west";
-                //        break;
-
-                //    case "l":
-                //        words[i] = "look";
-                //        break;
-
-                //    case "i":
-                //    case "inv":
-                //        words[i] = "inventory";
-                //        break;
-
-                //    case "x":
-                //    case "inspect":
-                //    case "check":
-                //        words[i] = "examine";
-                //        break;
-
-                //    case "grab":
-                //    case "pickup":
-                //    case "snatch":
-                //    case "collect":
-                //    case "acquire":
-                //    case "obtain":
-                //        words[i] = "take";
-                //        break;
-
-                //    case "walk":
-                //    case "run":
-                //        words[i] = "go";
-                //        break;
-                //}
+                tokens[i] = directionDict.Normalize(tokens[i]);
             }
 
-            return words;
+            return tokens;
         }
 
-        private ParsedCommand BuildCommand(string[] words)
+        private ParsedCommand BuildCommand(string[] tokens)
         {
+            if (tokens.Length == 0)
+                return new ParsedCommand("", null);
 
-            //console.writeline("-----");
-            //console.writeline(string.join(", ", words));
-            //console.writeline($"words: [{string.join("] [", words)}]");
-
-            if (words.Length == 1)
+            if (tokens.Length == 1)
             {
-                switch (words[0])
+                switch (tokens[0])
                 {
                     case "north":
                     case "south":
@@ -116,17 +66,15 @@ namespace ProjectAvarice
                     case "west":
                     case "up":
                     case "down":
-                        return new ParsedCommand("go", words[0]);
+                        return new ParsedCommand("go", tokens[0]);
                 }
             }
 
-            if (words.Length > 0)
-                return new ParsedCommand(words[0], string.Join(" ", words.Skip(1)));
-
-            if (words.Length > 1)
-                return new ParsedCommand(words[0], string.Join(" ", words.Skip(1)));
-
-            return new ParsedCommand(words[0], null);
+            return new ParsedCommand(
+                tokens[0],
+                tokens.Length > 1
+                    ? string.Join(" ", tokens.Skip(1))
+                    : null);
         }
     }
 

@@ -6,8 +6,8 @@ namespace ProjectAvarice
 {
     internal class ParsedCommand
     {
-        public string Verb { get; set; }
-        public string DirectObject { get; set; }
+        public string Verb { get; }
+        public string DirectObject { get; }
 
         public ParsedCommand(string verb, string directObject)
         {
