@@ -1,0 +1,14 @@
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\bin\Debug\net10.0\ProjectAvarice.exe
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\bin\Debug\net10.0\ProjectAvarice.deps.json
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\bin\Debug\net10.0\ProjectAvarice.runtimeconfig.json
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\bin\Debug\net10.0\ProjectAvarice.dll
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\bin\Debug\net10.0\ProjectAvarice.pdb
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\obj\Debug\net10.0\ProjectAvarice.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\obj\Debug\net10.0\ProjectAvarice.AssemblyInfoInputs.cache
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\obj\Debug\net10.0\ProjectAvarice.AssemblyInfo.cs
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\obj\Debug\net10.0\ProjectAvarice.csproj.CoreCompileInputs.cache
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\obj\Debug\net10.0\ProjectAvarice.dll
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\obj\Debug\net10.0\refint\ProjectAvarice.dll
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\obj\Debug\net10.0\ProjectAvarice.pdb
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\obj\Debug\net10.0\ProjectAvarice.genruntimeconfig.cache
+C:\Users\Reamc\source\repos\ProjectAvarice\ProjectAvarice\obj\Debug\net10.0\ref\ProjectAvarice.dll

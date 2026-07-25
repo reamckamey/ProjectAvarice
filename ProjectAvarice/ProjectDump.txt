@@ -1,0 +1,912 @@
+PROJECT Avarice
+============================================================
+
+Developer Snapshot
+------------------
+Purpose:
+Project Avarice is a long-term C# text adventure engine
+built from scratch as a software engineering learning
+project. The goal is to learn clean architecture, object-
+oriented programming, parser design, and engine development.
+
+Design Philosophy:
+- Prioritize clean architecture over quick solutions.
+- Prefer extensibility over hard-coded logic.
+- Learn professional software engineering practices.
+- Treat this as an engine first, game second.
+
+Current Architecture
+--------------------
+Game
+ ├── World
+ ├── Player
+ ├── Parser
+ │     ├── VerbDictionary
+ │     └── DirectionDictionary
+ └── CommandProcessor
+
+Current Features
+----------------
+- Multi-room navigation
+- Direction parser
+- Verb normalization
+- Hidden items
+- Inventory
+- Item examination
+- Parser regression tests
+- Project dump utility
+
+Current Coding Standards
+------------------------
+- Responsibilities stay inside the proper class.
+- Avoid giant switch statements when scalable alternatives exist.
+- Prefer dictionaries over repetitive branching.
+- Every parser improvement should keep previous tests passing.
+- Focus on readability over clever code.
+
+Known Future Goals
+------------------
+- Convert public fields to C# properties.
+- Add constructors to major classes.
+- Make ParsedCommand immutable.
+- Introduce richer Item behaviors.
+- Add doors, locks, containers, NPCs and conversations.
+- Support multi-word parser phrases.
+- Eventually separate commands into their own classes.
+- Idea of splitting game world into light and dark segments across time. like a well kept castle and an old decrepid castle.
+
+Project Statistics
+------------------
+Generated : 7/22/2026 8:37:27 PM
+C# Files  : 14
+Lines     : 755
+
+============================================================
+SOURCE CODE
+============================================================
+
+================================================================================
+CommandProcessor.cs
+================================================================================
+
+namespace ProjectAvarice
+{
+    internal class CommandProcessor
+    {
+        private Player player;
+
+        public CommandProcessor(Player player)
+        {
+            this.player = player;
+        }
+
+        public void ProcessCommand(ParsedCommand command)
+        {
+            if (command.Verb == "look")
+            {
+                Console.WriteLine(player.CurrentRoom.Name);
+
+                Console.WriteLine();
+
+                Console.WriteLine(player.CurrentRoom.Description);
+
+            }
+            else if (command.Verb == "go")
+            {
+                Move(command.DirectObject);
+            }
+
+            else if (command.Verb == "quit" || command.Verb == "exit")
+            {
+                Console.WriteLine("Thanks for playing!");
+                Environment.Exit(0);
+            }
+
+            else if (command.Verb == "search")
+            {
+                Search();
+            }
+
+            else if (command.Verb == "take")
+            {
+                string itemName = command.DirectObject;
+                Take(itemName);
+            }
+
+            else if (command.Verb == "inventory")
+            {
+                ShowInventory();
+            }
+
+            else if (command.Verb == "examine")
+            {
+                string itemName = command.DirectObject;
+                Examine(itemName);
+            }
+
+            else
+            {
+                Console.WriteLine("I don't understand that command.");
+            }
+        }
+        private void Move(string directionText)
+        {
+            if (!Enum.TryParse(directionText, true, out Direction direction))
+            {
+                Console.WriteLine("You cannot go that way.");
+                return;
+            }
+
+            if (player.CurrentRoom.Exits.TryGetValue(direction, out Room destination))
+            {
+                player.CurrentRoom = destination;
+
+                Console.WriteLine(player.CurrentRoom.Name);
+                Console.WriteLine();
+                Console.WriteLine(player.CurrentRoom.Description);
+            }
+            else
+            {
+                Console.WriteLine("You cannot go that way.");
+            }
+        }
+
+        private void Search()
+        {
+            bool foundSomething = false;
+            foreach (Item item in player.CurrentRoom.Items)
+            {
+                if (item.Hidden)
+                {
+                    item.Hidden = false;
+                    Console.WriteLine($"There is a {item.Name} here.");
+                    foundSomething = true;
+                }
+            }
+            if (!foundSomething)
+            {
+                Console.WriteLine("You search the area but find nothing of interest.");
+            }
+        }
+
+        private void Take(string itemName)
+        {
+            Item itemToTake = null;
+
+            foreach (Item item in player.CurrentRoom.Items)
+            {
+                if (!item.Hidden && item.Name.ToLower().Contains(itemName))
+                {
+                    itemToTake = item;
+                    break;
+                }
+            }
+
+            if (itemToTake != null)
+            {
+                player.Inventory.Add(itemToTake);
+                player.CurrentRoom.Items.Remove(itemToTake);
+                Console.WriteLine("You take the " + itemToTake.Name + ".");
+            }
+            else
+            {
+                Console.WriteLine("There is no " + itemName + " here.");
+            }
+            
+        }
+
+        private void ShowInventory()
+        {
+            if (player.Inventory.Count == 0)
+            {
+                Console.WriteLine("You don't have anything in your inventory.");
+                return;
+            }
+
+            Console.WriteLine("You are carrying:");
+
+            foreach (Item item in player.Inventory)
+            {
+                Console.WriteLine("- " + item.Name);
+            }
+        }
+
+        private void Examine(string itemName)
+        {
+            foreach (Item item in player.Inventory)
+            {
+                if (item.Name.ToLower().Contains(itemName))
+                {
+                    Console.WriteLine(item.Description);
+                    return;
+                }
+            }
+            Console.WriteLine("You don't have a " + itemName);
+        }
+    }
+}
+
+
+================================================================================
+Direction.cs
+================================================================================
+
+namespace ProjectAvarice
+{
+    internal enum Direction
+    {
+        North,
+        South,
+        East,
+        West,
+        Up,
+        Down
+    }
+}
+
+
+
+================================================================================
+DirectionDict.cs
+================================================================================
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ProjectAvarice
+{
+    internal class DirectionDict
+    {
+        private readonly Dictionary<string, string> directionSynonyms = new()
+        {
+        { "n", "north" },
+        { "s", "south" },
+        { "e", "east" },
+        { "w", "west" },
+        { "u", "up" },
+        { "d", "down" }
+        };
+        public string Normalize(string word)
+        {
+            if (directionSynonyms.TryGetValue(word, out string normalizedWord))
+            {
+                return normalizedWord;
+            }
+
+            return word;
+        }
+    }
+}
+
+
+================================================================================
+Game.cs
+================================================================================
+
+namespace ProjectAvarice
+{
+    internal class Game
+    {
+        private World world;
+
+        private Player player { get; set; }
+
+        private CommandProcessor commandProcessor;
+
+        private Parser parser = new Parser();
+
+
+        public Game()
+        {
+            world = new World();
+            player = new Player();
+            player.CurrentRoom = world.StartingRoom;
+            commandProcessor = new CommandProcessor(player);
+        }
+        
+        public void Start()
+        {
+            Console.WriteLine("Project Avarice");
+            Console.WriteLine("---------------");
+            commandProcessor.ProcessCommand(parser.Parse("look"));
+            while (true)
+            {
+                Console.WriteLine();
+                Console.Write("> ");
+                string input = Console.ReadLine();
+
+                ParsedCommand command = parser.Parse(input);
+
+                commandProcessor.ProcessCommand(command);
+            }
+        }
+    }
+}
+        
+
+
+================================================================================
+Items.cs
+================================================================================
+
+namespace ProjectAvarice
+{
+    internal class Item
+    {
+        public string Name;
+        public string Description;
+        public bool Hidden;
+        public bool Takeable;
+    }
+}
+
+
+
+
+================================================================================
+ParsedCommand.cs
+================================================================================
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ProjectAvarice
+{
+    internal class ParsedCommand
+    {
+        public string Verb;
+        public string DirectObject;
+    }
+}
+
+
+
+================================================================================
+Parser.cs
+================================================================================
+
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.Tracing;
+using System.Text;
+using System.Linq;
+
+namespace ProjectAvarice
+{
+    internal class Parser
+    {
+        private VerbDictionary verbDictionary = new VerbDictionary();
+
+        private DirectionDict directionDict = new DirectionDict();
+        public ParsedCommand Parse(string input)
+        {
+            input = NormalizeInput(input);
+
+            string[] words = Tokenize(input);
+
+            words = RemoveArticles(words);
+
+            words = NormalizeWords(words);
+
+            return BuildCommand(words);
+        }
+
+        private string NormalizeInput(string input)
+        {
+            return (input ?? "").Trim().ToLower();
+        }
+
+        private string[] Tokenize(string input)
+        {
+            return input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        }
+
+        private string[] RemoveArticles(string[] words)
+        {
+            return words.Where(w => w != "the" && w != "a" && w != "an").ToArray();
+        }
+
+        private string[] NormalizeWords(string[] words)
+        {
+            for (int i = 0; i < words.Length; i++)
+            {
+                words[i] = verbDictionary.Normalize(words[i]);
+
+                words[i] = directionDict.Normalize(words[i]);
+
+                //switch (words[i])
+                //{
+                //    case "n":
+                //        words[i] = "north";
+                //        break;
+
+                //    case "s":
+                //        words[i] = "south";
+                //        break;
+
+                //    case "e":
+                //        words[i] = "east";
+                //        break;
+
+                //    case "w":
+                //        words[i] = "west";
+                //        break;
+
+                //    case "l":
+                //        words[i] = "look";
+                //        break;
+
+                //    case "i":
+                //    case "inv":
+                //        words[i] = "inventory";
+                //        break;
+
+                //    case "x":
+                //    case "inspect":
+                //    case "check":
+                //        words[i] = "examine";
+                //        break;
+
+                //    case "grab":
+                //    case "pickup":
+                //    case "snatch":
+                //    case "collect":
+                //    case "acquire":
+                //    case "obtain":
+                //        words[i] = "take";
+                //        break;
+
+                //    case "walk":
+                //    case "run":
+                //        words[i] = "go";
+                //        break;
+                //}
+            }
+
+            return words;
+        }
+
+        private ParsedCommand BuildCommand(string[] words)
+        {
+            ParsedCommand command = new ParsedCommand();
+
+            //console.writeline("-----");
+            //console.writeline(string.join(", ", words));
+            //console.writeline($"words: [{string.join("] [", words)}]");
+
+            if (words.Length == 1)
+            {
+                switch (words[0])
+                {
+                    case "north":
+                    case "south":
+                    case "east":
+                    case "west":
+                    case "up":
+                    case "down":
+                        command.Verb = "go";
+                        command.DirectObject = words[0];
+                        return command;
+                }
+            }
+
+            if (words.Length > 0)
+                command.Verb = words[0];
+
+            if (words.Length > 1)
+                command.DirectObject = string.Join(" ", words.Skip(1));
+
+            return command; 
+        }
+    }
+
+}
+
+
+================================================================================
+ParserTester.cs
+================================================================================
+
+namespace ProjectAvarice
+{
+    internal class ParserTester
+    {
+        private Parser parser = new Parser();
+
+        public void Run()
+        {
+            Test("north", "go", "north");
+            Test("n", "go", "north");
+            Test("go north", "go", "north");
+            Test("walk north", "go", "north");
+
+            Test("grab key", "take", "key");
+            Test("take key", "take", "key");
+
+            Test("inspect book", "examine", "book");
+            Test("check book", "examine", "book");
+
+            Test("inventory", "inventory", null);
+            Test("i", "inventory", null);
+
+            Test("look", "look", null);
+            Test("l", "look", null);
+
+            Test("Take    Key", "take", "key");
+            Test("  TAKE key  ", "take", "key");
+            Test("take the key", "take", "key");
+            Test("grab the key", "take", "key");
+            Test("inspect the ancient book", "examine", "ancient book");
+        }
+
+        private void Test(string input, string expectedVerb, string expectedObject)
+        {
+            ParsedCommand command = parser.Parse(input);
+
+            bool passed =
+                command.Verb == expectedVerb &&
+                command.DirectObject == expectedObject;
+
+            if (passed)
+            {
+                Console.WriteLine($"PASS : {input}");
+            }
+            else
+            {
+                Console.WriteLine($"FAIL : {input}");
+                Console.WriteLine($"Expected:");
+                Console.WriteLine($"  Verb   = {expectedVerb ?? "<null>"}");
+                Console.WriteLine($"  Object = {expectedObject ?? "<null>"}");
+
+                Console.WriteLine($"Actual:");
+                Console.WriteLine($"  Verb   = {command.Verb ?? "<null>"}");
+                Console.WriteLine($"  Object = {command.DirectObject ?? "<null>"}");
+            }
+        }
+    }
+}
+
+
+================================================================================
+Player.cs
+================================================================================
+
+using System.Collections.Generic;
+
+namespace ProjectAvarice
+{
+    internal class Player
+    {
+        public Room CurrentRoom { get; set; }
+
+        public List<Item> Inventory = new List<Item>();
+    }
+}
+
+
+================================================================================
+Program.cs
+================================================================================
+
+using ProjectAvarice;
+using System.IO;
+
+//Game game = new Game();
+
+//game.Start();
+
+//ParserTester tester = new ParserTester();
+
+//tester.Run();
+
+ProjectDumper.Dump(
+    Directory.GetParent(AppContext.BaseDirectory)!
+             .Parent!
+             .Parent!
+             .Parent!
+             .FullName);
+
+
+
+
+================================================================================
+ProjectDumper.cs
+================================================================================
+
+using System;
+using System.IO;
+using System.Linq;
+
+namespace ProjectAvarice
+{
+    internal class ProjectDumper
+    {
+        public static void Dump(string projectFolder)
+        {
+            Console.WriteLine($"Searching: {projectFolder}");
+
+            var files = Directory.GetFiles(
+                    projectFolder,
+                    "*.cs",
+                    SearchOption.AllDirectories)
+                .Where(f => !f.Contains(@"\bin\") && !f.Contains(@"\obj\"))
+                .OrderBy(f => f);
+
+            string outputPath = Path.Combine(projectFolder, "ProjectDump.txt");
+
+            using (StreamWriter writer = new StreamWriter(outputPath))
+            {
+                // =====================================================
+                // PROJECT METADATA
+                // =====================================================
+
+                writer.WriteLine("PROJECT Avarice");
+                writer.WriteLine("============================================================");
+                writer.WriteLine();
+
+                writer.WriteLine("Developer Snapshot");
+                writer.WriteLine("------------------");
+                writer.WriteLine("Purpose:");
+                writer.WriteLine("Project Avarice is a long-term C# text adventure engine");
+                writer.WriteLine("built from scratch as a software engineering learning");
+                writer.WriteLine("project. The goal is to learn clean architecture, object-");
+                writer.WriteLine("oriented programming, parser design, and engine development.");
+                writer.WriteLine();
+
+                writer.WriteLine("Design Philosophy:");
+                writer.WriteLine("- Prioritize clean architecture over quick solutions.");
+                writer.WriteLine("- Prefer extensibility over hard-coded logic.");
+                writer.WriteLine("- Learn professional software engineering practices.");
+                writer.WriteLine("- Treat this as an engine first, game second.");
+                writer.WriteLine();
+
+                writer.WriteLine("Current Architecture");
+                writer.WriteLine("--------------------");
+                writer.WriteLine("Game");
+                writer.WriteLine(" ├── World");
+                writer.WriteLine(" ├── Player");
+                writer.WriteLine(" ├── Parser");
+                writer.WriteLine(" │     ├── VerbDictionary");
+                writer.WriteLine(" │     └── DirectionDictionary");
+                writer.WriteLine(" └── CommandProcessor");
+                writer.WriteLine();
+
+                writer.WriteLine("Current Features");
+                writer.WriteLine("----------------");
+                writer.WriteLine("- Multi-room navigation");
+                writer.WriteLine("- Direction parser");
+                writer.WriteLine("- Verb normalization");
+                writer.WriteLine("- Hidden items");
+                writer.WriteLine("- Inventory");
+                writer.WriteLine("- Item examination");
+                writer.WriteLine("- Parser regression tests");
+                writer.WriteLine("- Project dump utility");
+                writer.WriteLine();
+
+                writer.WriteLine("Current Coding Standards");
+                writer.WriteLine("------------------------");
+                writer.WriteLine("- Responsibilities stay inside the proper class.");
+                writer.WriteLine("- Avoid giant switch statements when scalable alternatives exist.");
+                writer.WriteLine("- Prefer dictionaries over repetitive branching.");
+                writer.WriteLine("- Every parser improvement should keep previous tests passing.");
+                writer.WriteLine("- Focus on readability over clever code.");
+                writer.WriteLine();
+
+                writer.WriteLine("Known Future Goals");
+                writer.WriteLine("------------------");
+                writer.WriteLine("- Convert public fields to C# properties.");
+                writer.WriteLine("- Add constructors to major classes.");
+                writer.WriteLine("- Make ParsedCommand immutable.");
+                writer.WriteLine("- Introduce richer Item behaviors.");
+                writer.WriteLine("- Add doors, locks, containers, NPCs and conversations.");
+                writer.WriteLine("- Support multi-word parser phrases.");
+                writer.WriteLine("- Eventually separate commands into their own classes.");
+                writer.WriteLine("- Idea of splitting game world into light and dark segments across time. like a well kept castle and an old decrepid castle.");
+                writer.WriteLine();
+
+                writer.WriteLine("Project Statistics");
+                writer.WriteLine("------------------");
+                writer.WriteLine($"Generated : {DateTime.Now}");
+                writer.WriteLine($"C# Files  : {files.Count()}");
+
+                int totalLines = files.Sum(f => File.ReadAllLines(f).Length);
+                writer.WriteLine($"Lines     : {totalLines}");
+
+                writer.WriteLine();
+
+                writer.WriteLine("============================================================");
+                writer.WriteLine("SOURCE CODE");
+                writer.WriteLine("============================================================");
+                writer.WriteLine();
+
+                foreach (var file in files)
+                {
+                    Console.WriteLine($"Writing {Path.GetFileName(file)}");
+
+                    writer.WriteLine(new string('=', 80));
+                    writer.WriteLine(Path.GetFileName(file));
+                    writer.WriteLine(new string('=', 80));
+                    writer.WriteLine();
+
+                    writer.WriteLine(File.ReadAllText(file));
+
+                    writer.WriteLine();
+                    writer.WriteLine();
+                }
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Project dumped to:");
+            Console.WriteLine(outputPath);
+
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = outputPath,
+                UseShellExecute = true
+            });
+
+            Console.WriteLine($"Found {files.Count()} C# files.");
+        }
+    }
+}
+
+
+================================================================================
+Room.cs
+================================================================================
+
+using System.Collections.Generic;
+
+namespace ProjectAvarice
+{
+    internal class Room
+    {
+        public string Name;
+
+        public string Description;
+
+        public Dictionary<Direction, Room> Exits = new();
+
+        public List<Item> Items = new List<Item>();
+    }
+}
+
+
+
+================================================================================
+VerbDictionary.cs
+================================================================================
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ProjectAvarice
+{
+    internal class VerbDictionary
+    {
+        private readonly Dictionary<string, string> verbSynonyms = new()
+        {
+            { "l", "look" },
+            { "go", "go" },
+            { "move", "go" },
+            { "walk", "go" },
+            { "run", "go" },
+            { "quit", "quit" },
+            { "q", "quit" },
+            { "exit", "quit" },
+            { "ex", "quit" },
+            { "search", "search" },
+            { "take", "take" },
+            { "collect", "take" },
+            { "grab", "take" },
+            { "get", "take" },
+            { "pickup", "take" },
+            { "inventory", "inventory" },
+            { "examine", "examine" },
+            { "inspect", "examine" },
+            { "check", "examine" },
+            {"i", "inventory"  },
+            {"inv", "inventory" },
+            {"x", "examine" },
+            {"look at", "examine" },
+            {"look around", "look" },
+            {"look in", "examine" },
+            {"look under", "examine" },
+            {"look behind", "examine" },
+            {"look through", "examine" },
+            {"look inside", "examine" }
+        };
+
+        public string Normalize(string word)
+        {
+            if (verbSynonyms.TryGetValue(word, out string normalizedWord))
+            {
+                return normalizedWord;
+            }
+
+            return word;
+        }
+    }
+}
+
+
+================================================================================
+World.cs
+================================================================================
+
+using ProjectAvarice;
+
+internal class World
+{
+    public Room StartingRoom;
+
+    public World()
+    {
+        Room courtyard = new Room();
+
+        courtyard.Name = "Courtyard";
+
+        courtyard.Description =
+            "You stand within the abandoned courtyard. A once well-groomed garden now reclaims the entire space.\n" +
+            "A narrow path leads ahead, crudely cut for practical navigation through the overgrowth. A small glint of light catches your eye in the underbrush";
+
+        Item brassKey = new Item();
+
+        brassKey.Name = "Brass Key";
+
+        brassKey.Description =
+            "A small brass key. Once ornate but now showing signs of age, but it looks like it could still be used to open a lock.";
+        
+        brassKey.Hidden = true;
+
+        courtyard.Items.Add(brassKey);
+
+        Room greatHall = new Room();
+
+        greatHall.Name = "Great Hall";
+
+        greatHall.Description =
+            "A massive hall stretches before you. Immense columns frame the entrance and ancient tapestries adorn the walls.\n" +
+            "A grand staircase rises in front of you curving on either side around a dark brick arch.";
+
+
+        Room study = new Room();
+
+        study.Name = "Study";
+
+        study.Description =
+            "A warm, well lit study, shelves of dusty books and tomes. A large desk sits in the middle of the room with parchment and open books strewn about.\n" +
+            "Between the shelves of books, trinkets and artifacts line the walls. All look to be older than the structure itself.";
+
+
+        Room outsideFrontGate = new Room();
+
+        outsideFrontGate.Name = "Outside Front Gate";
+
+        outsideFrontGate.Description =
+            "You stand before the imposing gates of a dark castle. The walls consist of massive oily black stones. Atop the battlements sits a single crow staring silently at you.\n" +
+            "Beyond the open portcullis, a winding path leads into an overgrown courtyard.";
+
+
+        outsideFrontGate.Exits[Direction.North] = courtyard;
+
+        courtyard.Exits[Direction.South] = outsideFrontGate;
+
+        courtyard.Exits[Direction.North] = greatHall;
+
+        greatHall.Exits[Direction.South] = courtyard;
+
+        greatHall.Exits[Direction.East] = study;
+
+        study.Exits[Direction.West] = greatHall;
+
+
+        StartingRoom = outsideFrontGate;
+    }
+}
+
+
+
