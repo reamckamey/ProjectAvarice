@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProjectAvarice")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dba40c9b85a6c4f9fcd7532da090d86291f92514")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3d3b4fc50fe64937c1248e8b3a0b562ab637ad6d")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProjectAvarice")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProjectAvarice")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

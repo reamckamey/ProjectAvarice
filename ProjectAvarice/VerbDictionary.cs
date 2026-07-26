@@ -32,7 +32,7 @@ namespace ProjectAvarice
             {"x", "examine" },
         };
 
-        public readonly Dictionary<string, string> VerbPhraseSynonyms = new()
+        private readonly Dictionary<string, string> VerbPhraseSynonyms = new()
         {
             { "look at", "examine" },
             { "look around", "look" },
@@ -44,14 +44,18 @@ namespace ProjectAvarice
             { "search through", "examine " }
         };
 
-        public string Normalize(string word)
+        public bool TryNormalizeVerbPhrase(string phrase, out string normalizedVerb)
         {
-            if (verbSynonyms.TryGetValue(word, out string normalizedWord))
+            return VerbPhraseSynonyms.TryGetValue(phrase, out normalizedVerb);
+        }
+        public string Normalize(string token)
+        {
+            if (verbSynonyms.TryGetValue(token, out string normalizedToken))
             {
-                return normalizedWord;
+                return normalizedToken;
             }
 
-            return word;
+            return token;
         }
     }
 }

@@ -74,7 +74,7 @@ namespace ProjectAvarice
 
             string verbPhrase = $"{tokens[0]} {tokens[1]}";
 
-            if (verbDictionary.VerbPhraseSynonyms.TryGetValue(verbPhrase, out string normalizedVerb))
+            if (verbDictionary.TryNormalizeVerbPhrase(verbPhrase, out string normalizedVerb))
             {
                 return new[] { normalizedVerb }
                     .Concat(tokens.Skip(2))

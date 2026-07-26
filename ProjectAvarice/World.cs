@@ -40,17 +40,27 @@ internal class World
     }
     private void ConnectRooms()
     {
-        outsideFrontGate.Exits[Direction.North] = courtyard;
-        courtyard.Exits[Direction.South] = outsideFrontGate;
-        courtyard.Exits[Direction.North] = greatHall;
-        greatHall.Exits[Direction.South] = courtyard;
-        greatHall.Exits[Direction.East] = study;
-        study.Exits[Direction.West] = greatHall;
+        Door oakDoor = new Door("Oak Door", "A heavy oak door.", true, null, brassKey);
+        outsideFrontGate.Exits[Direction.North] = new Exit(courtyard);
+        courtyard.Exits[Direction.South] = new Exit(outsideFrontGate);
+        courtyard.Exits[Direction.North] = new Exit(greatHall);
+        greatHall.Exits[Direction.South] = new Exit(courtyard);  
+        greatHall.Exits[Direction.East] = new Exit(study, oakDoor);
+        study.Exits[Direction.West] = new Exit(greatHall, oakDoor);
     }
 
     private void PlaceItems()
     {
         Item brassKey = new Item("Brass Key", "A small brass key. Once ornate but now showing signs of age, but it looks like it could still be used to open a lock.", hidden: true);
         courtyard.Items.Add(brassKey);
+
+        Item sword = new Item("Sword", "A sharp, well-crafted blade.", hidden: false);
+        greatHall.Items.Add(sword);
+
+        Item shield = new Item("Shield", "A sturdy wooden shield with a metal rim.", hidden: false);
+        greatHall.Items.Add(shield);
+
+        Item amulet = new Item("Amulet", "A mysterious amulet that seems to pulse with an inner light.", hidden: false);
+        greatHall.Items.Add(amulet);
     }
 }

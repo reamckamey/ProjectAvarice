@@ -59,9 +59,9 @@ like a well kept castle and an old decrepid castle.
 
 Project Statistics
 ------------------
-Generated : 7/25/2026 7:33:53 PM
-C# Files  : 15
-Lines     : 758
+Generated : 7/25/2026 11:40:49 PM
+C# Files  : 17
+Lines     : 1055
 
 ============================================================
 SOURCE CODE
@@ -70,6 +70,8 @@ SOURCE CODE
 ================================================================================
 CommandProcessor.cs
 ================================================================================
+
+using System.Runtime.CompilerServices;
 
 namespace ProjectAvarice
 {
@@ -81,16 +83,35 @@ namespace ProjectAvarice
         {
             this.player = player;
         }
+        private Item? FindInventoryItem(string itemName)
+        {
+            foreach (Item item in player.Inventory)
+            {
+                if (!item.Hidden && item.Name.ToLower().Contains(itemName))
+                {
+                    return item;
+                }
+            }
+            return null;
+        }
 
+        private Item? FindRoomItem(string itemName)
+        {
+            foreach (Item item in player.CurrentRoom.Items)
+            {
+                if (!item.Hidden && item.Name.ToLower().Contains(itemName))
+                {
+                    return item;
+                }
+            }
+            return null;
+        }
         public void ProcessCommand(ParsedCommand command)
         {
+
             if (command.Verb == "look")
             {
-                Console.WriteLine(player.CurrentRoom.Name);
-
-                Console.WriteLine();
-
-                Console.WriteLine(player.CurrentRoom.Description);
+                player.CurrentRoom.Describe();
 
             }
             else if (command.Verb == "go")
@@ -114,6 +135,23 @@ namespace ProjectAvarice
                 string itemName = command.DirectObject;
                 Take(itemName);
             }
+            else if (command.Verb == "help")
+            {
+                Console.WriteLine("Available commands:");
+                Console.WriteLine("- look: Look around the room.");
+                Console.WriteLine("- go [direction]: Move in a direction (north, south, east, west).");
+                Console.WriteLine("- search: Search the room for hidden items.");
+                Console.WriteLine("- take [item]: Take an item from the room.");
+                Console.WriteLine("- inventory: Show your current inventory.");
+                Console.WriteLine("- examine [item]: Examine an item in your inventory.");
+                Console.WriteLine("- quit or exit: Exit the game.");
+            }
+
+            else if (command.Verb == "drop")
+            {
+                string itemName = command.DirectObject;
+                Drop(itemName);
+            }
 
             else if (command.Verb == "inventory")
             {
@@ -124,6 +162,16 @@ namespace ProjectAvarice
             {
                 string itemName = command.DirectObject;
                 Examine(itemName);
+            }
+
+            else if (command.Verb == "no direction")
+            {
+                Console.WriteLine("You must specify a direction to go.");
+            }
+
+            else if (command.Verb == "unlock")
+            {
+                UnlockDoor(command.DirectObject, command.IndirectObject);
             }
 
             else
@@ -139,9 +187,24 @@ namespace ProjectAvarice
                 return;
             }
 
-            if (player.CurrentRoom.Exits.TryGetValue(direction, out Room destination))
+            if (player.CurrentRoom.Exits.TryGetValue(direction, out Exit exit))
             {
-                player.CurrentRoom = destination;
+
+                if (exit.Door != null)
+                {
+                    if (exit.Door.IsLocked)
+                    {
+                        Console.WriteLine("The door is locked.");
+                        return;
+                    }
+
+                    if (!exit.Door.IsOpen)
+                    {
+                        Console.WriteLine("The door is closed.");
+                        return;
+                    }
+                }
+                player.CurrentRoom = exit.Destination;
 
                 Console.WriteLine(player.CurrentRoom.Name);
                 Console.WriteLine();
@@ -173,16 +236,8 @@ namespace ProjectAvarice
 
         private void Take(string itemName)
         {
-            Item itemToTake = null;
 
-            foreach (Item item in player.CurrentRoom.Items)
-            {
-                if (!item.Hidden && item.Name.ToLower().Contains(itemName))
-                {
-                    itemToTake = item;
-                    break;
-                }
-            }
+            Item itemToTake = FindRoomItem(itemName);
 
             if (itemToTake != null)
             {
@@ -194,7 +249,24 @@ namespace ProjectAvarice
             {
                 Console.WriteLine("There is no " + itemName + " here.");
             }
-            
+
+        }
+
+        private void Drop(string itemName)
+        {
+
+            Item itemToDrop = FindInventoryItem(itemName);
+
+            if (itemToDrop != null)
+            {
+                player.Inventory.Remove(itemToDrop);
+                player.CurrentRoom.Items.Add(itemToDrop);
+                Console.WriteLine("You drop the " + itemToDrop.Name + ".");
+            }
+            else
+            {
+                Console.WriteLine("You don't have a " + itemName + " in your inventory.");
+            }
         }
 
         private void ShowInventory()
@@ -215,15 +287,37 @@ namespace ProjectAvarice
 
         private void Examine(string itemName)
         {
-            foreach (Item item in player.Inventory)
+            Item? item = FindInventoryItem(itemName);
+
+            if (item != null)
             {
-                if (item.Name.ToLower().Contains(itemName))
+                Console.WriteLine(item.Description);
+            }
+            else
+            {
+                Console.WriteLine("You don't have a " + itemName + ".");
+            }
+        }
+
+        private void UnlockDoor(string doorName, string keyName)
+        {
+            if (player.CurrentRoom.Exits.TryGetValue(Direction.North, out Exit exit) && exit.Door != null && exit.Door.Name.ToLower().Contains(doorName))
+            {
+                Item? key = FindInventoryItem(keyName);
+                if (key != null && exit.Door.Key != null && key.Name == exit.Door.Key.Name)
                 {
-                    Console.WriteLine(item.Description);
-                    return;
+                    exit.Door.IsLocked = false;
+                    Console.WriteLine("You unlock the " + exit.Door.Name + " with the " + key.Name + ".");
+                }
+                else
+                {
+                    Console.WriteLine("You don't have the right key to unlock the " + exit.Door.Name + ".");
                 }
             }
-            Console.WriteLine("You don't have a " + itemName);
+            else
+            {
+                Console.WriteLine("There is no " + doorName + " here.");
+            }
         }
     }
 }
@@ -247,15 +341,21 @@ namespace ProjectAvarice
             Console.WriteLine();
             Console.WriteLine("1. Play Game");
             Console.WriteLine("2. Dump Project");
+            Console.WriteLine("3. Parser Tester");
             Console.WriteLine();
             Console.Write("Select an option: ");
 
             string? input = Console.ReadLine();
 
+            ParserTester tester = new ParserTester();
             switch (input)
             {
                 case "2":
                     ProjectDumper.Dump(projectFolder);
+                    return true;
+
+                case "3":
+                    tester.Run();
                     return true;
             }
 
@@ -319,6 +419,90 @@ namespace ProjectAvarice
 
 
 ================================================================================
+Door.cs
+================================================================================
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ProjectAvarice
+{
+    internal class Door
+    {
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public bool IsLocked { get; set; }
+        public bool IsOpen { get; set; }
+        public Item? Key { get; set; }
+        public Door(string name, string description, bool? isLocked = false, bool? isOpen = false, Item? key = null)
+        {
+            Name = name;
+            Description = description;
+            IsLocked = isLocked ?? false;
+            IsOpen = isOpen ?? false;
+            Key = key;
+        }   
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+}
+
+
+
+================================================================================
+Exit.cs
+================================================================================
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ProjectAvarice
+{
+    internal class Exit
+    {
+
+        public Room Destination { get; }
+        public Door? Door { get; }
+        public Exit(Room destination, Door? door = null)
+        {
+            Destination = destination;
+            Door = door;
+        }
+
+    }
+}
+
+
+
+================================================================================
 Game.cs
 ================================================================================
 
@@ -365,7 +549,7 @@ namespace ProjectAvarice
 
 
 ================================================================================
-Items.cs
+Item.cs
 ================================================================================
 
 namespace ProjectAvarice
@@ -404,11 +588,15 @@ namespace ProjectAvarice
     {
         public string Verb { get; }
         public string DirectObject { get; }
-
-        public ParsedCommand(string verb, string directObject)
+        public string Preposition { get; }
+        public string IndirectObject { get; }
+       
+        public ParsedCommand(string verb, string? directObject, string? preposition, string? indirectObject)
         {
             Verb = verb;
             DirectObject = directObject;
+            IndirectObject = indirectObject;
+            Preposition = preposition;
         }
     }
 }
@@ -424,6 +612,7 @@ using System.Collections.Generic;
 using System.Diagnostics.Tracing;
 using System.Text;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace ProjectAvarice
 {
@@ -442,9 +631,25 @@ namespace ProjectAvarice
 
             tokens = NormalizeWords(tokens);
 
+            tokens = NormalizeVerbPhrase(tokens);
+
+            //tokens = SplitAroundPrep(tokens);
+
             return BuildCommand(tokens);
         }
 
+        private int FindPrepositionIndex(string[] tokens)
+        {
+            string[] prep = { "with", "to", "from", "at", "in", "into", "inside", "on", "onto", "under", "behind", "through" };
+            for (int i = 1; i < tokens.Length; i++)
+            {
+                if (prep.Contains(tokens[i]))
+                {
+                    return i;
+                }
+            }
+            return -1;
+        }
         private string NormalizeInput(string input)
         {
             return (input ?? "").Trim().ToLower();
@@ -471,11 +676,29 @@ namespace ProjectAvarice
 
             return tokens;
         }
+        private string[] NormalizeVerbPhrase(string[] tokens)
+        {
+            if (tokens.Length < 2)
+                return tokens;
 
+            string verbPhrase = $"{tokens[0]} {tokens[1]}";
+
+            if (verbDictionary.TryNormalizeVerbPhrase(verbPhrase, out string normalizedVerb))
+            {
+                return new[] { normalizedVerb }
+                    .Concat(tokens.Skip(2))
+                    .ToArray();
+            }
+
+            return tokens;
+        }
         private ParsedCommand BuildCommand(string[] tokens)
         {
+
             if (tokens.Length == 0)
-                return new ParsedCommand("", null);
+                return new ParsedCommand("", null, null, null);
+
+            int prepIndex = FindPrepositionIndex(tokens);
 
             if (tokens.Length == 1)
             {
@@ -487,19 +710,31 @@ namespace ProjectAvarice
                     case "west":
                     case "up":
                     case "down":
-                        return new ParsedCommand("go", tokens[0]);
+                        return new ParsedCommand("go", tokens[0], null, null);
+
+                    case "go":
+                        return new ParsedCommand("no direction", null, null, null);
                 }
             }
 
-            return new ParsedCommand(
-                tokens[0],
-                tokens.Length > 1
-                    ? string.Join(" ", tokens.Skip(1))
-                    : null);
+            if (prepIndex != -1)
+            {
+                string verb = tokens[0];
+                string directObject = string.Join(" ", tokens.Skip(1).Take(prepIndex - 1));
+                string preposition = tokens[prepIndex];
+                string indirectObject = string.Join(" ", tokens.Skip(prepIndex + 1));
+
+                return new ParsedCommand(verb, directObject, preposition, indirectObject);
+            }
+
+            return new ParsedCommand(tokens[0], tokens.Length > 1 ? string.Join(" ", tokens.Skip(1)) : null, null, null);
+
         }
     }
-
 }
+
+
+
 
 
 ================================================================================
@@ -536,15 +771,53 @@ namespace ProjectAvarice
             Test("take the key", "take", "key");
             Test("grab the key", "take", "key");
             Test("inspect the ancient book", "examine", "ancient book");
+
+            Test("open the door with the key", "open", "door", "with", "key");
+            Test(
+                "unlock door with brass key",
+                "unlock",
+                "door",
+                "with",
+                "brass key");
+
+            Test(
+                "give coin to wizard",
+                "give",
+                "coin",
+                "to",
+                "wizard");
+
+            Test(
+                "look at painting",
+                "examine",
+                "painting",
+                null,
+                null);
+
+            Test(
+                "put sword in chest",
+                "put",
+                "sword",
+                "in",
+                "chest");
+
+            Test(
+                "kill goblin with sword",
+                "kill",
+                "goblin",
+                "with",
+                "sword");
         }
 
-        private void Test(string input, string expectedVerb, string expectedObject)
+        private void Test(string input, string expectedVerb, string expectedDirectObject, string expectedPreposition = null, string expectedIndirectObject = null)
         {
             ParsedCommand command = parser.Parse(input);
 
             bool passed =
                 command.Verb == expectedVerb &&
-                command.DirectObject == expectedObject;
+                command.DirectObject == expectedDirectObject &&
+                command.Preposition == expectedPreposition &&
+                command.IndirectObject == expectedIndirectObject;
 
             if (passed)
             {
@@ -555,11 +828,15 @@ namespace ProjectAvarice
                 Console.WriteLine($"FAIL : {input}");
                 Console.WriteLine($"Expected:");
                 Console.WriteLine($"  Verb   = {expectedVerb ?? "<null>"}");
-                Console.WriteLine($"  Object = {expectedObject ?? "<null>"}");
+                Console.WriteLine($"  Object = {expectedDirectObject ?? "<null>"}");
+                Console.WriteLine($"  Preposition = {expectedPreposition ?? "<null>"}");
+                Console.WriteLine($"  IndirectObject = {expectedIndirectObject ?? "<null>"}");
 
                 Console.WriteLine($"Actual:");
                 Console.WriteLine($"  Verb   = {command.Verb ?? "<null>"}");
                 Console.WriteLine($"  Object = {command.DirectObject ?? "<null>"}");
+                Console.WriteLine($"  Preposition = {command.Preposition ?? "<null>"}");
+                Console.WriteLine($"  IndirectObject = {command.IndirectObject ?? "<null>"}");
             }
         }
     }
@@ -777,6 +1054,7 @@ Room.cs
 ================================================================================
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace ProjectAvarice
 {
@@ -786,7 +1064,7 @@ namespace ProjectAvarice
 
         public string Description { get; set; }
 
-        public Dictionary<Direction, Room> Exits { get; } = new();
+        public Dictionary<Direction, Exit> Exits { get; } = new();
 
         public List<Item> Items { get; } = new List<Item>();
 
@@ -794,6 +1072,21 @@ namespace ProjectAvarice
         {
             Name = name;
             Description = description;
+        }
+
+        public void Describe()
+        {
+            Console.WriteLine(Name);
+            Console.WriteLine();
+            Console.WriteLine(Description);
+
+            foreach (Item item in Items)
+            {
+                if (!item.Hidden)
+                {
+                    Console.WriteLine($"There is a {item.Name} here.");
+                }
+            }
         }
     }
 }
@@ -836,23 +1129,32 @@ namespace ProjectAvarice
             {"i", "inventory"  },
             {"inv", "inventory" },
             {"x", "examine" },
-            {"look at", "examine" },
-            {"look around", "look" },
-            {"look in", "examine" },
-            {"look under", "examine" },
-            {"look behind", "examine" },
-            {"look through", "examine" },
-            {"look inside", "examine" }
         };
 
-        public string Normalize(string word)
+        private readonly Dictionary<string, string> VerbPhraseSynonyms = new()
         {
-            if (verbSynonyms.TryGetValue(word, out string normalizedWord))
+            { "look at", "examine" },
+            { "look around", "look" },
+            { "look in", "examine" },
+            { "look under", "examine" },
+            { "look behind", "examine" },
+            { "look through", "examine" },
+            { "look inside", "examine" },
+            { "search through", "examine " }
+        };
+
+        public bool TryNormalizeVerbPhrase(string phrase, out string normalizedVerb)
+        {
+            return VerbPhraseSynonyms.TryGetValue(phrase, out normalizedVerb);
+        }
+        public string Normalize(string token)
+        {
+            if (verbSynonyms.TryGetValue(token, out string normalizedToken))
             {
-                return normalizedWord;
+                return normalizedToken;
             }
 
-            return word;
+            return token;
         }
     }
 }
@@ -904,18 +1206,28 @@ internal class World
     }
     private void ConnectRooms()
     {
-        outsideFrontGate.Exits[Direction.North] = courtyard;
-        courtyard.Exits[Direction.South] = outsideFrontGate;
-        courtyard.Exits[Direction.North] = greatHall;
-        greatHall.Exits[Direction.South] = courtyard;
-        greatHall.Exits[Direction.East] = study;
-        study.Exits[Direction.West] = greatHall;
+        Door oakDoor = new Door("Oak Door", "A heavy oak door.", true, null, null);
+        outsideFrontGate.Exits[Direction.North] = new Exit(courtyard);
+        courtyard.Exits[Direction.South] = new Exit(outsideFrontGate);
+        courtyard.Exits[Direction.North] = new Exit(greatHall);
+        greatHall.Exits[Direction.South] = new Exit(courtyard);  
+        greatHall.Exits[Direction.East] = new Exit(study, oakDoor);
+        study.Exits[Direction.West] = new Exit(greatHall, oakDoor);
     }
 
     private void PlaceItems()
     {
         Item brassKey = new Item("Brass Key", "A small brass key. Once ornate but now showing signs of age, but it looks like it could still be used to open a lock.", hidden: true);
         courtyard.Items.Add(brassKey);
+
+        Item sword = new Item("Sword", "A sharp, well-crafted blade.", hidden: false);
+        greatHall.Items.Add(sword);
+
+        Item shield = new Item("Shield", "A sturdy wooden shield with a metal rim.", hidden: false);
+        greatHall.Items.Add(shield);
+
+        Item amulet = new Item("Amulet", "A mysterious amulet that seems to pulse with an inner light.", hidden: false);
+        greatHall.Items.Add(amulet);
     }
 }
 

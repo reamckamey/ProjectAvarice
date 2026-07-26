@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace ProjectAvarice
 {
@@ -8,7 +9,7 @@ namespace ProjectAvarice
 
         public string Description { get; set; }
 
-        public Dictionary<Direction, Room> Exits { get; } = new();
+        public Dictionary<Direction, Exit> Exits { get; } = new();
 
         public List<Item> Items { get; } = new List<Item>();
 
@@ -16,6 +17,21 @@ namespace ProjectAvarice
         {
             Name = name;
             Description = description;
+        }
+
+        public void Describe()
+        {
+            Console.WriteLine(Name);
+            Console.WriteLine();
+            Console.WriteLine(Description);
+
+            foreach (Item item in Items)
+            {
+                if (!item.Hidden)
+                {
+                    Console.WriteLine($"There is a {item.Name} here.");
+                }
+            }
         }
     }
 }
