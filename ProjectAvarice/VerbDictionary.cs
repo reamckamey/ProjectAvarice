@@ -30,13 +30,18 @@ namespace ProjectAvarice
             {"i", "inventory"  },
             {"inv", "inventory" },
             {"x", "examine" },
-            {"look at", "examine" },
-            {"look around", "look" },
-            {"look in", "examine" },
-            {"look under", "examine" },
-            {"look behind", "examine" },
-            {"look through", "examine" },
-            {"look inside", "examine" }
+        };
+
+        public readonly Dictionary<string, string> VerbPhraseSynonyms = new()
+        {
+            { "look at", "examine" },
+            { "look around", "look" },
+            { "look in", "examine" },
+            { "look under", "examine" },
+            { "look behind", "examine" },
+            { "look through", "examine" },
+            { "look inside", "examine" },
+            { "search through", "examine " }
         };
 
         public string Normalize(string word)

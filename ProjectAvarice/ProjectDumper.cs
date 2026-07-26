@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 
 namespace ProjectAvarice
 {
@@ -8,6 +9,7 @@ namespace ProjectAvarice
     {
         public static void Dump(string projectFolder)
         {
+
             Console.WriteLine($"Searching: {projectFolder}");
 
             var files = Directory.GetFiles(
@@ -87,7 +89,8 @@ namespace ProjectAvarice
                 writer.WriteLine("- Add doors, locks, containers, NPCs and conversations.");
                 writer.WriteLine("- Support multi-word parser phrases.");
                 writer.WriteLine("- Eventually separate commands into their own classes.");
-                writer.WriteLine("- Idea of splitting game world into light and dark segments across time. like a well kept castle and an old decrepid castle.");
+                writer.WriteLine("- Idea of splitting game world into light and dark segments across time.");
+                writer.WriteLine("like a well kept castle and an old decrepid castle.");
                 writer.WriteLine();
 
                 writer.WriteLine("Project Statistics");

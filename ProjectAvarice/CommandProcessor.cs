@@ -53,6 +53,11 @@
                 Examine(itemName);
             }
 
+            else if (command.Verb == "no direction")
+            {
+                Console.WriteLine("You must specify a direction to go.");
+            }
+
             else
             {
                 Console.WriteLine("I don't understand that command.");

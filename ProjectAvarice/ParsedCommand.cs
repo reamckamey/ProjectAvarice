@@ -8,11 +8,15 @@ namespace ProjectAvarice
     {
         public string Verb { get; }
         public string DirectObject { get; }
-
-        public ParsedCommand(string verb, string directObject)
+        public string Preposition { get; }
+        public string IndirectObject { get; }
+       
+        public ParsedCommand(string verb, string? directObject, string? preposition, string? indirectObject)
         {
             Verb = verb;
             DirectObject = directObject;
+            IndirectObject = indirectObject;
+            Preposition = preposition;
         }
     }
 }

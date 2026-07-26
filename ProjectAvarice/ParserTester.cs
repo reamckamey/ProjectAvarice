@@ -28,15 +28,53 @@
             Test("take the key", "take", "key");
             Test("grab the key", "take", "key");
             Test("inspect the ancient book", "examine", "ancient book");
+
+            Test("open the door with the key", "open", "door", "with", "key");
+            Test(
+                "unlock door with brass key",
+                "unlock",
+                "door",
+                "with",
+                "brass key");
+
+            Test(
+                "give coin to wizard",
+                "give",
+                "coin",
+                "to",
+                "wizard");
+
+            Test(
+                "look at painting",
+                "examine",
+                "painting",
+                null,
+                null);
+
+            Test(
+                "put sword in chest",
+                "put",
+                "sword",
+                "in",
+                "chest");
+
+            Test(
+                "kill goblin with sword",
+                "kill",
+                "goblin",
+                "with",
+                "sword");
         }
 
-        private void Test(string input, string expectedVerb, string expectedObject)
+        private void Test(string input, string expectedVerb, string expectedDirectObject, string expectedPreposition = null, string expectedIndirectObject = null)
         {
             ParsedCommand command = parser.Parse(input);
 
             bool passed =
                 command.Verb == expectedVerb &&
-                command.DirectObject == expectedObject;
+                command.DirectObject == expectedDirectObject &&
+                command.Preposition == expectedPreposition &&
+                command.IndirectObject == expectedIndirectObject;
 
             if (passed)
             {
@@ -47,11 +85,15 @@
                 Console.WriteLine($"FAIL : {input}");
                 Console.WriteLine($"Expected:");
                 Console.WriteLine($"  Verb   = {expectedVerb ?? "<null>"}");
-                Console.WriteLine($"  Object = {expectedObject ?? "<null>"}");
+                Console.WriteLine($"  Object = {expectedDirectObject ?? "<null>"}");
+                Console.WriteLine($"  Preposition = {expectedPreposition ?? "<null>"}");
+                Console.WriteLine($"  IndirectObject = {expectedIndirectObject ?? "<null>"}");
 
                 Console.WriteLine($"Actual:");
                 Console.WriteLine($"  Verb   = {command.Verb ?? "<null>"}");
                 Console.WriteLine($"  Object = {command.DirectObject ?? "<null>"}");
+                Console.WriteLine($"  Preposition = {command.Preposition ?? "<null>"}");
+                Console.WriteLine($"  IndirectObject = {command.IndirectObject ?? "<null>"}");
             }
         }
     }

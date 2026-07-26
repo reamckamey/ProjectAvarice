@@ -3,32 +3,40 @@
   "WorkspaceRootPath": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\world.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\world.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\parsertester.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\parsertester.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\verbdictionary.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\verbdictionary.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\directiondict.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\directiondict.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\parser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\parser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\direction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\direction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\parsedcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\parsedcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\items.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\items.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\developertools.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\developertools.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\world.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\world.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\projectdumper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -47,12 +55,12 @@
       "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\game.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\directiondict.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\directiondict.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\direction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\direction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\verbdictionary.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\verbdictionary.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|c:\\users\\reamc\\source\\repos\\projectavarice\\projectavarice\\items.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FAA9664B-4B76-0D0C-41BB-5E57C2D2A66C}|ProjectAvarice\\ProjectAvarice.csproj|solutionrelative:projectavarice\\items.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -62,76 +70,102 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 10,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 1,
+              "Title": "VerbDictionary.cs",
+              "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\VerbDictionary.cs",
+              "RelativeDocumentMoniker": "ProjectAvarice\\VerbDictionary.cs",
+              "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\VerbDictionary.cs",
+              "RelativeToolTip": "ProjectAvarice\\VerbDictionary.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-26T00:47:45.846Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ParserTester.cs",
+              "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\ParserTester.cs",
+              "RelativeDocumentMoniker": "ProjectAvarice\\ParserTester.cs",
+              "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\ParserTester.cs*",
+              "RelativeToolTip": "ProjectAvarice\\ParserTester.cs*",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAgwEQAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-26T00:10:42.43Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DeveloperTools.cs",
+              "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\DeveloperTools.cs",
+              "RelativeDocumentMoniker": "ProjectAvarice\\DeveloperTools.cs",
+              "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\DeveloperTools.cs",
+              "RelativeToolTip": "ProjectAvarice\\DeveloperTools.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-25T23:24:20.78Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "ProjectDumper.cs",
               "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\ProjectDumper.cs",
               "RelativeDocumentMoniker": "ProjectAvarice\\ProjectDumper.cs",
               "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\ProjectDumper.cs",
               "RelativeToolTip": "ProjectAvarice\\ProjectDumper.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-20T00:56:00.487Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "VerbDictionary.cs",
-              "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\VerbDictionary.cs",
-              "RelativeDocumentMoniker": "ProjectAvarice\\VerbDictionary.cs",
-              "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\VerbDictionary.cs",
-              "RelativeToolTip": "ProjectAvarice\\VerbDictionary.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-19T23:47:49.584Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 2,
               "Title": "DirectionDict.cs",
               "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\DirectionDict.cs",
               "RelativeDocumentMoniker": "ProjectAvarice\\DirectionDict.cs",
               "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\DirectionDict.cs",
               "RelativeToolTip": "ProjectAvarice\\DirectionDict.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAZAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-19T22:11:47.316Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "Parser.cs",
               "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\Parser.cs",
               "RelativeDocumentMoniker": "ProjectAvarice\\Parser.cs",
               "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\Parser.cs",
               "RelativeToolTip": "ProjectAvarice\\Parser.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAqAAAAAAAAAA==",
+              "ViewState": "AgIAACcAAAAAAAAAAAAowFEAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-19T20:48:37.406Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "ParsedCommand.cs",
               "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\ParsedCommand.cs",
               "RelativeDocumentMoniker": "ProjectAvarice\\ParsedCommand.cs",
               "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\ParsedCommand.cs",
               "RelativeToolTip": "ProjectAvarice\\ParsedCommand.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-19T20:47:43.816Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 13,
               "Title": "Direction.cs",
               "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\Direction.cs",
               "RelativeDocumentMoniker": "ProjectAvarice\\Direction.cs",
@@ -139,12 +173,11 @@
               "RelativeToolTip": "ProjectAvarice\\Direction.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-19T20:32:06.977Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-19T20:32:06.977Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 14,
               "Title": "Items.cs",
               "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\Items.cs",
               "RelativeDocumentMoniker": "ProjectAvarice\\Items.cs",
@@ -152,38 +185,37 @@
               "RelativeToolTip": "ProjectAvarice\\Items.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-19T19:02:57.426Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-19T19:02:57.426Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 12,
               "Title": "Game.cs",
               "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\Game.cs",
               "RelativeDocumentMoniker": "ProjectAvarice\\Game.cs",
               "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\Game.cs",
               "RelativeToolTip": "ProjectAvarice\\Game.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAA8AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-19T18:51:05.053Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "CommandProcessor.cs",
               "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\CommandProcessor.cs",
               "RelativeDocumentMoniker": "ProjectAvarice\\CommandProcessor.cs",
               "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\CommandProcessor.cs",
               "RelativeToolTip": "ProjectAvarice\\CommandProcessor.cs",
-              "ViewState": "AgIAAGIAAAAAAAAAAAAkwGcAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAowDIAAAALAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-19T18:24:16.39Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "Player.cs",
               "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\Player.cs",
               "RelativeDocumentMoniker": "ProjectAvarice\\Player.cs",
@@ -196,20 +228,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 7,
               "Title": "World.cs",
               "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\World.cs",
               "RelativeDocumentMoniker": "ProjectAvarice\\World.cs",
-              "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\World.cs*",
-              "RelativeToolTip": "ProjectAvarice\\World.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAFAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\World.cs",
+              "RelativeToolTip": "ProjectAvarice\\World.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-19T18:12:06.759Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 8,
               "Title": "Room.cs",
               "DocumentMoniker": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\Room.cs",
               "RelativeDocumentMoniker": "ProjectAvarice\\Room.cs",
@@ -228,7 +260,7 @@
               "RelativeDocumentMoniker": "ProjectAvarice\\Program.cs",
               "ToolTip": "C:\\Users\\Reamc\\source\\repos\\ProjectAvarice\\ProjectAvarice\\Program.cs",
               "RelativeToolTip": "ProjectAvarice\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-19T16:19:37.625Z",
               "EditorCaption": ""
