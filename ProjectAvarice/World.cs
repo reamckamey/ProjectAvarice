@@ -48,7 +48,10 @@ internal class World
         greatHall.Exits[Direction.East] = new Exit(study, oakDoor);
         study.Exits[Direction.West] = new Exit(greatHall, oakDoor);
     }
-
+    private readonly Item brassKey = new Item(
+        "Brass Key",
+        "A small brass key. Once ornate but now showing signs of age, but it looks like it could still be used to open a lock.",
+        hidden: true);
     private void PlaceItems()
     {
         Item brassKey = new Item("Brass Key", "A small brass key. Once ornate but now showing signs of age, but it looks like it could still be used to open a lock.", hidden: true);
