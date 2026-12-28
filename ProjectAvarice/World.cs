@@ -14,7 +14,7 @@ internal class World
     }
     private Room courtyard;
     private Room greatHall;
-    private Room study;
+    private Room library;
     private Room outsideFrontGate;
     private void CreateRooms()
     {
@@ -28,9 +28,9 @@ internal class World
             "A massive hall stretches before you. Immense columns frame the entrance and ancient tapestries adorn the walls. \n" +
             "A grand staircase rises in front of you curving on either side around a dark brick arch.");
 
-        study = new Room
-            ("Study", 
-            "A warm, well lit study, shelves of dusty books and tomes. A large desk sits in the middle of the room with parchment and open books strewn about.\n" +
+        library = new Room
+            ("Library",
+            "A warm, well lit library lined with shelves of dusty books and tomes. A large desk sits in the middle of the room with parchment and open books strewn about.\n" +
             "Between the shelves of books, trinkets and artifacts line the walls. All look to be older than the structure itself.");
 
         outsideFrontGate = new Room
@@ -45,8 +45,8 @@ internal class World
         courtyard.Exits[Direction.South] = new Exit(outsideFrontGate);
         courtyard.Exits[Direction.North] = new Exit(greatHall);
         greatHall.Exits[Direction.South] = new Exit(courtyard);  
-        greatHall.Exits[Direction.East] = new Exit(study, oakDoor);
-        study.Exits[Direction.West] = new Exit(greatHall, oakDoor);
+        greatHall.Exits[Direction.East] = new Exit(library, oakDoor);
+        library.Exits[Direction.West] = new Exit(greatHall, oakDoor);
     }
     private readonly Item brassKey = new Item(
         "Brass Key",
