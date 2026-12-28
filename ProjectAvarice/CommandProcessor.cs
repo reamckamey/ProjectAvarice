@@ -71,6 +71,9 @@ namespace ProjectAvarice
                 Console.WriteLine("- take [item]: Take an item from the room.");
                 Console.WriteLine("- inventory: Show your current inventory.");
                 Console.WriteLine("- examine [item]: Examine an item in your inventory.");
+                Console.WriteLine("- unlock [door] with [key]: Unlock a door.");
+                Console.WriteLine("- open [door] (with [key]): Open a door.");
+                Console.WriteLine("- close [door]: Close a door.");
                 Console.WriteLine("- quit or exit: Exit the game.");
             }
 
@@ -99,6 +102,14 @@ namespace ProjectAvarice
             else if (command.Verb == "unlock")
             {
                 UnlockDoor(command.DirectObject, command.IndirectObject);
+            }
+            else if (command.Verb == "open")
+            {
+                OpenDoor(command.DirectObject, command.IndirectObject);
+            }
+            else if (command.Verb == "close")
+            {
+                CloseDoor(command.DirectObject);
             }
 
             else
@@ -228,24 +239,116 @@ namespace ProjectAvarice
 
         private void UnlockDoor(string doorName, string keyName)
         {
+            Door? door = FindDoor(doorName);
+            if (door == null)
+            {
+                Console.WriteLine("There is no " + doorName + " here.");
+                return;
+            }
+
+            Item? key = FindDoorKey(door, keyName);
+            if (key == null)
+            {
+                Console.WriteLine("You don't have the right key to unlock the " + door.Name + ".");
+                return;
+            }
+
+            if (!door.IsLocked)
+            {
+                Console.WriteLine("The " + door.Name + " is already unlocked.");
+                return;
+            }
+
+            door.IsLocked = false;
+            Console.WriteLine("You unlock the " + door.Name + " with the " + key.Name + ".");
+        }
+
+        private void OpenDoor(string doorName, string? keyName)
+        {
+            Door? door = FindDoor(doorName);
+            if (door == null)
+            {
+                Console.WriteLine("There is no " + doorName + " here.");
+                return;
+            }
+
+            if (door.IsOpen)
+            {
+                Console.WriteLine("The " + door.Name + " is already open.");
+                return;
+            }
+
+            if (door.IsLocked)
+            {
+                if (string.IsNullOrWhiteSpace(keyName))
+                {
+                    Console.WriteLine("The " + door.Name + " is locked.");
+                    return;
+                }
+
+                Item? key = FindDoorKey(door, keyName);
+                if (key == null)
+                {
+                    Console.WriteLine("You don't have the right key to unlock the " + door.Name + ".");
+                    return;
+                }
+
+                door.IsLocked = false;
+                Console.WriteLine("You unlock the " + door.Name + " with the " + key.Name + ".");
+            }
+
+            door.IsOpen = true;
+            Console.WriteLine("You open the " + door.Name + ".");
+        }
+
+        private void CloseDoor(string doorName)
+        {
+            Door? door = FindDoor(doorName);
+            if (door == null)
+            {
+                Console.WriteLine("There is no " + doorName + " here.");
+                return;
+            }
+
+            if (!door.IsOpen)
+            {
+                Console.WriteLine("The " + door.Name + " is already closed.");
+                return;
+            }
+
+            door.IsOpen = false;
+            Console.WriteLine("You close the " + door.Name + ".");
+        }
+
+        private Door? FindDoor(string doorName)
+        {
+            if (string.IsNullOrWhiteSpace(doorName))
+            {
+                return null;
+            }
+
             foreach (Exit exit in player.CurrentRoom.Exits.Values)
             {
-                if (exit.Door != null && exit.Door.Name.ToLower().Contains(doorName))
+                if (exit.Door != null && exit.Door.Name.Contains(doorName, StringComparison.OrdinalIgnoreCase))
                 {
-                    Item? key = FindInventoryItem(keyName);
-                    if (key != null && exit.Door.Key != null && key.Name == exit.Door.Key.Name)
-                    {
-                        exit.Door.IsLocked = false;
-                        Console.WriteLine("You unlock the " + exit.Door.Name + " with the " + key.Name + ".");
-                        return;
-                    }
-
-                    Console.WriteLine("You don't have the right key to unlock the " + exit.Door.Name + ".");
-                    return;
+                    return exit.Door;
                 }
             }
 
-            Console.WriteLine("There is no " + doorName + " here.");
+            return null;
+        }
+
+        private Item? FindDoorKey(Door door, string? keyName)
+        {
+            if (string.IsNullOrWhiteSpace(keyName) || door.Key == null)
+            {
+                return null;
+            }
+
+            Item? key = FindInventoryItem(keyName);
+            return key != null && key.Name.Equals(door.Key.Name, StringComparison.OrdinalIgnoreCase)
+                ? key
+                : null;
         }
     }
 }

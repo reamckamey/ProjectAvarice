@@ -54,7 +54,6 @@ internal class World
         hidden: true);
     private void PlaceItems()
     {
-        Item brassKey = new Item("Brass Key", "A small brass key. Once ornate but now showing signs of age, but it looks like it could still be used to open a lock.", hidden: true);
         courtyard.Items.Add(brassKey);
 
         Item sword = new Item("Sword", "A sharp, well-crafted blade.", hidden: false);
