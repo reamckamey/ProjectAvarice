@@ -2,71 +2,100 @@
 {
     internal class ParserTester
     {
-        private Parser parser = new Parser();
+        private readonly Parser parser = new Parser();
+        private int passedCount;
+        private int failedCount;
 
         public void Run()
         {
+            passedCount = 0;
+            failedCount = 0;
+
+            // Movement and direction shortcuts
             Test("north", "go", "north");
             Test("n", "go", "north");
+            Test("south", "go", "south");
+            Test("s", "go", "south");
+            Test("east", "go", "east");
+            Test("e", "go", "east");
+            Test("west", "go", "west");
+            Test("w", "go", "west");
+            Test("up", "go", "up");
+            Test("u", "go", "up");
+            Test("down", "go", "down");
+            Test("d", "go", "down");
+
             Test("go north", "go", "north");
             Test("walk north", "go", "north");
+            Test("move east", "go", "east");
+            Test("run south", "go", "south");
+            Test("go", "no direction", null);
 
+            // Taking items and inventory aliases
             Test("grab key", "take", "key");
             Test("take key", "take", "key");
-
-            Test("inspect book", "examine", "book");
-            Test("check book", "examine", "book");
+            Test("collect brass key", "take", "brass key");
+            Test("get brass key", "take", "brass key");
+            Test("take the brass key", "take", "brass key");
+            Test("drop brass key", "drop", "brass key");
 
             Test("inventory", "inventory", null);
             Test("i", "inventory", null);
+            Test("inv", "inventory", null);
 
+            // Looking and examining
             Test("look", "look", null);
             Test("l", "look", null);
+            Test("look around", "look", null);
+            Test("look at painting", "examine", "painting");
+            Test("look inside chest", "examine", "chest");
+            Test("inspect book", "examine", "book");
+            Test("check book", "examine", "book");
+            Test("examine the brass key", "examine", "brass key");
 
-            Test("Take    Key", "take", "key");
-            Test("  TAKE key  ", "take", "key");
-            Test("take the key", "take", "key");
-            Test("grab the key", "take", "key");
-            Test("inspect the ancient book", "examine", "ancient book");
+            // Searching
+            Test("search", "search", null);
 
-            Test("open the door with the key", "open", "door", "with", "key");
+            // Door commands and key phrases
             Test(
-                "unlock door with brass key",
+                "unlock oak door with brass key",
                 "unlock",
-                "door",
+                "oak door",
                 "with",
                 "brass key");
 
             Test(
-                "give coin to wizard",
-                "give",
-                "coin",
-                "to",
-                "wizard");
-
-            Test(
-                "look at painting",
-                "examine",
-                "painting",
-                null,
-                null);
-
-            Test(
-                "put sword in chest",
-                "put",
-                "sword",
-                "in",
-                "chest");
-
-            Test(
-                "kill goblin with sword",
-                "kill",
-                "goblin",
+                "open the oak door with the brass key",
+                "open",
+                "oak door",
                 "with",
-                "sword");
+                "brass key");
+
+            Test("open oak door", "open", "oak door");
+            Test("close the oak door", "close", "oak door");
+
+            // Multi-object commands
+            Test("give coin to wizard", "give", "coin", "to", "wizard");
+            Test("put sword in chest", "put", "sword", "in", "chest");
+            Test("kill goblin with sword", "kill", "goblin", "with", "sword");
+
+            // Input normalization
+            Test("Take    Key", "take", "key");
+            Test("  TAKE key  ", "take", "key");
+            Test("", "", null);
+            Test("   ", "", null);
+
+            Console.WriteLine();
+            Console.WriteLine(
+                $"Parser tests: {passedCount} passed, {failedCount} failed.");
         }
 
-        private void Test(string input, string expectedVerb, string expectedDirectObject, string expectedPreposition = null, string expectedIndirectObject = null)
+        private void Test(
+            string input,
+            string expectedVerb,
+            string? expectedDirectObject,
+            string? expectedPreposition = null,
+            string? expectedIndirectObject = null)
         {
             ParsedCommand command = parser.Parse(input);
 
@@ -78,23 +107,33 @@
 
             if (passed)
             {
-                Console.WriteLine($"PASS : {input}");
+                passedCount++;
+                Console.WriteLine($"PASS: {DisplayInput(input)}");
+                return;
             }
-            else
-            {
-                Console.WriteLine($"FAIL : {input}");
-                Console.WriteLine($"Expected:");
-                Console.WriteLine($"  Verb   = {expectedVerb ?? "<null>"}");
-                Console.WriteLine($"  Object = {expectedDirectObject ?? "<null>"}");
-                Console.WriteLine($"  Preposition = {expectedPreposition ?? "<null>"}");
-                Console.WriteLine($"  IndirectObject = {expectedIndirectObject ?? "<null>"}");
 
-                Console.WriteLine($"Actual:");
-                Console.WriteLine($"  Verb   = {command.Verb ?? "<null>"}");
-                Console.WriteLine($"  Object = {command.DirectObject ?? "<null>"}");
-                Console.WriteLine($"  Preposition = {command.Preposition ?? "<null>"}");
-                Console.WriteLine($"  IndirectObject = {command.IndirectObject ?? "<null>"}");
-            }
+            failedCount++;
+            Console.WriteLine($"FAIL: {DisplayInput(input)}");
+            Console.WriteLine(
+                $"  Expected: verb={DisplayValue(expectedVerb)}, " +
+                $"direct={DisplayValue(expectedDirectObject)}, " +
+                $"prep={DisplayValue(expectedPreposition)}, " +
+                $"indirect={DisplayValue(expectedIndirectObject)}");
+            Console.WriteLine(
+                $"  Actual:   verb={DisplayValue(command.Verb)}, " +
+                $"direct={DisplayValue(command.DirectObject)}, " +
+                $"prep={DisplayValue(command.Preposition)}, " +
+                $"indirect={DisplayValue(command.IndirectObject)}");
+        }
+
+        private static string DisplayInput(string input)
+        {
+            return string.IsNullOrWhiteSpace(input) ? "<empty input>" : input;
+        }
+
+        private static string DisplayValue(string? value)
+        {
+            return value ?? "<null>";
         }
     }
 }
