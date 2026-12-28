@@ -239,30 +239,13 @@ namespace ProjectAvarice
                         Console.WriteLine("You unlock the " + exit.Door.Name + " with the " + key.Name + ".");
                         return;
                     }
-                    else
-                    {
-                        Console.WriteLine("You don't have the right key to unlock the " + exit.Door.Name + ".");
-                        return;
-                    }
-                }
-            }
-            if (player.CurrentRoom.Exits.TryGetValue(Direction.North, out Exit exit) && exit.Door != null && exit.Door.Name.ToLower().Contains(doorName))
-            {
-                Item? key = FindInventoryItem(keyName);
-                if (key != null && exit.Door.Key != null && key.Name == exit.Door.Key.Name)
-                {
-                    exit.Door.IsLocked = false;
-                    Console.WriteLine("You unlock the " + exit.Door.Name + " with the " + key.Name + ".");
-                }
-                else
-                {
+
                     Console.WriteLine("You don't have the right key to unlock the " + exit.Door.Name + ".");
+                    return;
                 }
             }
-            else
-            {
-                Console.WriteLine("There is no " + doorName + " here.");
-            }
+
+            Console.WriteLine("There is no " + doorName + " here.");
         }
     }
 }
